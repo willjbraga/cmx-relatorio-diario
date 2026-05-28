@@ -39,9 +39,9 @@ API_DATE_PARAM = os.environ.get("API_DATE_PARAM", "data_pedido")
 
 
 COLUNAS_DADOS = [
-    "pedido_id",
     "numero_pedido",
     "empresa_id",
+    "nome_empresa",
     "criado_em",
     "data_pedido",
     "status_pedido",
@@ -199,7 +199,7 @@ def gerar_resumo(dados: list[dict[str, Any]]) -> dict[str, Any]:
     qtd_gelo = 0
 
     for item in dados:
-        pedido_id = item.get("pedido_id")
+        pedido_id = item.get("numero_pedido") or item.get("pedido_id")
         if pedido_id is not None:
             pedidos.add(pedido_id)
 
@@ -240,7 +240,7 @@ def gerar_analises(dados: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]
     por_localidade = defaultdict(lambda: novo_acumulador())
 
     for item in dados:
-        pedido_id = item.get("pedido_id")
+        pedido_id = item.get("numero_pedido") or item.get("pedido_id")
 
         empresa = obter_nome_empresa(item)
         usuario = item.get("nome_usuario") or "Sem usuário"
